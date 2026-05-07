@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактив: Цветовая гамма в UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="side-nav">
+        <div class="logo">UI Lab</div>
+        <button class="nav-btn active" onclick="showTab('demo')">🏠 Демонстрация</button>
+        <button class="nav-btn" onclick="showTab('rules')">📊 Правило 60-30-10</button>
+        <button class="nav-btn" onclick="showTab('accessibility')">♿ Доступность</button>
+        <button class="nav-btn" onclick="showTab('code')">💻 Живой код</button>
+    </nav>
+
+    <main class="content">
+        <section id="demo" class="tab-content active">
+            <h1>Базовая и акцентная гамма</h1>
+            <p>Переключайте режимы, чтобы увидеть, как меняется функциональность интерфейса.</p>
+            
+            <div class="theme-switcher">
+                <button onclick="applyTheme('base')">Минимализм (База)</button>
+                <button onclick="applyTheme('corporate')">Корпоративный (Синий)</button>
+                <button onclick="applyTheme('warning')">Акцентный (Яркий)</button>
+            </div>
+
+            <div class="preview-area">
+                <div class="sample-card">
+                    <div class="badge">Новое</div>
+                    <h3>Заголовок интерфейса</h3>
+                    <p>Базовые цвета создают структуру, а акцентный цвет (CTA) направляет пользователя к действию.</p>
+                    <button class="cta-main">Главное действие</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="rules" class="tab-content">
+            <h1>Баланс 60-30-10</h1>
+            <div class="rules-container">
+                <div class="color-block dominat">60% - Фон (База)</div>
+                <div class="color-block secondary">30% - Контент (Вторичный)</div>
+                <div class="color-block accent">10% - Акцент (Кнопки)</div>
+            </div>
+            <p class="description">Это золотое правило позволяет избежать визуального шума. Если акцента будет больше 10%, он перестанет быть акцентом.</p>
+        </section>
+
+        <section id="accessibility" class="tab-content">
+            <h1>Проверка контрастности (WCAG)</h1>
+            <div class="contrast-checker">
+                <div class="test-box" id="contrastBox">
+                    АБВГД (Текст)
+                </div>
+                <div class="status" id="contrastStatus">Статус: Проверка...</div>
+            </div>
+            <p>Инструмент показывает, насколько ваш "Обычный" цвет пригоден для чтения на "Базовом" фоне.</p>
+        </section>
+
+        <section id="code" class="tab-content">
+            <h1>Экспорт CSS-переменных</h1>
+            <pre id="cssOutput">
+:root {
+  --bg: #ffffff;
+  --text: #333333;
+  --accent: #4f46e5;
+}
+            </pre>
+            <button onclick="copyCode()">Копировать переменные</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

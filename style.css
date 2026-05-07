@@ -1,0 +1,99 @@
+:root {
+    --bg-main: #ffffff;
+    --bg-side: #f8fafc;
+    --text-main: #1e293b;
+    --accent-color: #4f46e5;
+    --secondary-color: #64748b;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    transition: all 0.3s ease;
+}
+
+/* Навигация */
+.side-nav {
+    width: 250px;
+    height: 100vh;
+    background: var(--bg-side);
+    border-right: 1px solid #e2e8f0;
+    padding: 20px;
+    position: fixed;
+}
+
+.logo { font-weight: bold; font-size: 24px; margin-bottom: 30px; color: var(--accent-color); }
+
+.nav-btn {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 16px;
+    color: var(--text-main);
+}
+
+.nav-btn.active {
+    background: var(--accent-color);
+    color: white;
+}
+
+/* Контент */
+.content { margin-left: 250px; padding: 60px; width: 100%; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Демонстрация */
+.theme-switcher { margin: 20px 0; }
+.theme-switcher button { padding: 10px 20px; margin-right: 10px; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; }
+
+.preview-area {
+    margin-top: 40px;
+    padding: 40px;
+    background: #f1f5f9;
+    border-radius: 20px;
+}
+
+.sample-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--accent-color);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.cta-main {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Правила 60-30-10 */
+.rules-container { display: flex; height: 100px; border-radius: 10px; overflow: hidden; margin: 30px 0; }
+.dominat { flex: 6; background: var(--bg-side); display: flex; align-items: center; justify-content: center; }
+.secondary { flex: 3; background: var(--secondary-color); color: white; display: flex; align-items: center; justify-content: center; }
+.accent { flex: 1; background: var(--accent-color); color: white; display: flex; align-items: center; justify-content: center; }
+
+/* Код */
+pre { background: #1e293b; color: #f8fafc; padding: 20px; border-radius: 8px; overflow-x: auto; }
